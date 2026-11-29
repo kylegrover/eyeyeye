@@ -1,0 +1,106 @@
+{
+ "sims": {
+  "S1 distinct affine move per letter, read then move": {
+   "trials": 3000,
+   "all_three_later_cells_equal": 0
+  },
+  "S2 distinct affine element per letter, pure GAK": {
+   "trials": 3000,
+   "all_three_later_cells_equal": 0
+  },
+  "S3 affine move per class, x and y in one class": {
+   "trials": 3000,
+   "all_three_later_cells_equal": 3000
+  },
+  "S4 random distinct shuffle per letter": {
+   "trials": 3000,
+   "all_three_later_cells_equal": 0
+  }
+ },
+ "data": {
+  "cells": [
+   {
+    "cell": 24,
+    "E4": 1,
+    "E5": 44,
+    "equal": false
+   },
+   {
+    "cell": 25,
+    "E4": 18,
+    "E5": 18,
+    "equal": true
+   },
+   {
+    "cell": 26,
+    "E4": 28,
+    "E5": 28,
+    "equal": true
+   },
+   {
+    "cell": 27,
+    "E4": 76,
+    "E5": 76,
+    "equal": true
+   },
+   {
+    "cell": 28,
+    "E4": 4,
+    "E5": 59,
+    "equal": false
+   },
+   {
+    "cell": 29,
+    "E4": 34,
+    "E5": 34,
+    "equal": true
+   },
+   {
+    "cell": 30,
+    "E4": 60,
+    "E5": 60,
+    "equal": true
+   },
+   {
+    "cell": 31,
+    "E4": 63,
+    "E5": 63,
+    "equal": true
+   },
+   {
+    "cell": 32,
+    "E4": 58,
+    "E5": 79,
+    "equal": false
+   }
+  ],
+  "tied_in_sheet": {
+   "openings+cores": {
+    "25": false,
+    "26": false,
+    "27": false,
+    "29": false,
+    "30": false,
+    "31": false
+   },
+   "openings+cores+extended": {
+    "25": false,
+    "26": false,
+    "27": false,
+    "29": false,
+    "30": false,
+    "31": false
+   },
+   "openings+cores+extended+resync": {
+    "25": true,
+    "26": true,
+    "27": true,
+    "29": true,
+    "30": true,
+    "31": true
+   }
+  },
+  "distinct_equal_cards_before": 3,
+  "distinct_equal_cards_after": 3
+ }
+}

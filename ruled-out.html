@@ -14,7 +14,7 @@
 <p>Ciphers that cannot have produced the eyes, and keys that were tried. Most rows are variations
 on the <a href="model.html">deck picture</a>: a deck of 83 cards, a letter reads the card at its
 position, and the deck then changes. The exclusions are grouped by what each argument assumes
-about the plaintext: nothing, R, or W. An <a href="isomorphs.html">isomorph</a> is a pair of
+about the plaintext: nothing, R, W, or the six cells in the <a href="#cell-28">E4/E5 example</a>. An <a href="isomorphs.html">isomorph</a> is a pair of
 stretches with the same pattern of repeated symbols.
 <a href="model.html#assumptions">R</a> says the two stretches hold equal letters at the cells
 whose symbols repeat; W says they do at every cell. A is the size of the alphabet, the number of
@@ -110,9 +110,29 @@ affine model as inconclusive once the ends of each isomorph are cut back; Frobth
 it on the full spans. The difference is this assumption. The <a href="isomorphs.html#support">link counts</a> show how much of
 the evidence sits on cells that only W uses.</p>
 
-<p>Cell 0 as a key that sets up the deck also fails, on a third assumption: all nine messages agree at cells 1 and 2
-after nine different values of cell 0. If the shared openings are shared text, cell 0 does not
-set the deck.</p>
+<h2 id="cell-28">E4 and E5 differ at cell 28, then agree again</h2>
+
+<pre class="exhibit"><span class="dim">   25 26 27 28 29 30 31</span>
+<span class="dim">E4</span> <span data-i="0">18</span> <span data-i="1">28</span> <span data-i="2">76</span> <span data-i="3"><mark> 4</mark></span> <span data-i="4">34</span> <span data-i="5">60</span> <span data-i="6">63</span>
+<span class="dim">E5</span> <span data-i="0">18</span> <span data-i="1">28</span> <span data-i="2">76</span> <span data-i="3"><mark>59</mark></span> <span data-i="4">34</span> <span data-i="5">60</span> <span data-i="6">63</span></pre>
+
+<p>Three different card values match before the yellow cell, and three different values match
+after it. Suppose the plaintext letters match at 25–27 and again at 29–31. That is a local
+guess about those six cells; assume nothing about the letter at 28.</p>
+
+<p>Consider the deck model with a common starting deck, fixed read positions and only affine
+shuffles. In a stretch of identical text, the letters read the same positions and make the
+same moves. Trace a matching card back to the start of that stretch: it occupied the same
+position in both decks. Two different matching cards give two such positions. The decks can
+differ only by an affine map, and an affine map modulo 83 that fixes two positions fixes
+every position. So the decks were identical.</p>
+
+<p>Apply that argument on each side of 28. The decks agree before the cell, so the two
+different outputs require different letters. The decks also agree immediately afterwards,
+so those letters must make the same move. This rules out a different affine shuffle for
+each letter under the six-cell assumption. Letters that share a shuffle are still possible.
+<a href="evidence/affine-single-cell-v1.json">Cells and test cases</a> ·
+<a href="https://github.com/kylegrover/noita-eyes/blob/c39409d/tools/explore/affine_single_cell.py">Script</a>.</p>
 
 <h2 id="order">Reversal and block transposition</h2>
 
@@ -188,8 +208,27 @@ seed range, variant count and best candidates.</p>
 Such a key still decrypts correctly up to its first such place, so most of those encoders are
 covered too: an estimated 75–80%. Outside
 the searches: other seed sources (a world seed, a fixed constant above a million), other alphabet
-orders, <code>std::shuffle</code> with <code>mt19937</code>, hand-written shuffle loops, and any
-key built by hand.</p>
+orders, <code>std::shuffle</code> with <code>mt19937</code>, hand-written shuffle loops, and
+hand-built keys outside the tested layouts.</p>
+
+<h2 id="counting-decks">Starting decks laid out by counting</h2>
+
+<p>Pick any card from 0 to 82, then count on by a fixed step, wrapping around at 83.
+For example, start at 80 and step by 5: the deck begins 80, 2, 7, 12.
+Since 83 is prime, each of the 82 nonzero steps visits every card exactly once.
+That gives 83 × 82 = 6,806 possible starting decks, including sorted and reversed.</p>
+
+<p>Each deck was tried with 261 rules for moving cards after a letter, including cuts,
+insertions and swaps. Five alphabet sizes (26, 27, 36, 37 and 41), six ways to place the
+letters' read positions, both shuffle directions and both treatments of cell 0 give
+31,320 settings per deck. Decryption stops as soon as the next symbol is a card that no
+letter can read.</p>
+
+<p>None of the 213,163,920 combinations decrypted E1. The best two read 23 of its 98 body
+cells, both with cell 0 outside the cipher. The same search recovered the known starting
+deck in 30 of 30 planted tests. This leaves open decks ordered by a keyword or an arbitrary
+shuffle. <a href="evidence/naive-decks-v1.json">Counts by length reached</a> ·
+<a href="https://github.com/kylegrover/noita-eyes/blob/c39409d/tools/explore/naive_decks.py">Search and planted tests</a>.</p>
 </main>
 <script src="eyes-bg.js?v=bd0eac51" data-mode="random"></script>
 <script src="site.js?v=1ce5df36"></script>

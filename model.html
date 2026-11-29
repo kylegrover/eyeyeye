@@ -11,7 +11,7 @@
 
 <h1>A class-shuffle model</h1>
 
-<p>The mechanism that fits best so far. It produces shared openings, isomorphs, and messages that
+<p>A working model for the eyes. It produces shared openings, isomorphs, and messages that
 agree again after differing. No key for it has been found. Here a letter means any character of
 the unknown text, including a digit or a space, and the alphabet is the set of them.</p>
 
@@ -87,8 +87,9 @@ repeats in two rows are unlikely unless the text matches there; a symbol that oc
 any text. W implies R. Both are hypotheses about the <a href="isomorphs.html">listed pairs</a>, and W
 fails for at least one of them: an isomorph can span a short field where the text differs
 (<a href="plaintext.html#sheet">example</a>). The model also assumes one starting deck for all
-messages, fixed read positions, and the same letter-to-shuffle rule throughout. Cell 0 is left
-outside the cipher.</p>
+messages, fixed read positions, and the same letter-to-shuffle rule throughout. Here the bodies
+start from a common deck and cell 0 is left outside the cipher. The shared openings alone do
+not settle what cell 0 does: two decks can show the same cards at the first positions read.</p>
 
 <h2 id="notation">In notation</h2>
 
@@ -133,8 +134,7 @@ a followed by b produces equal symbols ⇔ P<sub>κ(a)</sub>(r(b)) = r(a)
 
 <p>The current deck cancels out of this condition. For a fixed key, every occurrence of the same
 letter pair has the same outcome. Counted as 1,018 independent draws from 83 symbols, zero
-doubles would have probability (82/83)<sup>1018</sup>, about 1 in 230,000. The number of
-independent trials is the number of different letter pairs in the text, which is far smaller.</p>
+doubles would have probability (82/83)<sup>1018</sup>, about 1 in 230,000. Repeated occurrences of a letter pair are therefore not independent trials.</p>
 
 <p>A simulation of 400 random keys and English game-text samples at the nine body lengths used
 27 plaintext symbols and three randomly assigned classes. It produced a mean of 11.4 doubles,
@@ -145,9 +145,31 @@ but zero doubles in 4.8% of trials. The figure depends on the text model.
 messages need. Such a key limits the alphabet to 82 letters; the absence of doubles here does
 not.</p>
 
+<h2 id="card-52">Card 52 puts a limit on two number fields</h2>
+
+<pre class="exhibit"><span class="dim">   25 26 27 28</span>
+<span class="dim">E2</span> <span data-i="0">69</span> <span data-i="1">76</span> <span data-i="2">52</span> <span data-i="3"> 9</span>
+<span class="dim">W1</span> <span data-i="0">29</span> <span data-i="1">11</span> <span data-i="2">30</span> <span data-i="3">52</span></pre>
+
+<p>E2 shows 52 at cell 27. W1 shows it one step later. This is not a double in either
+message. It matters if the key prevents doubles for every possible text: the shuffle
+after a letter must move the card it just showed out of reach of every letter.</p>
+
+<p>Start both bodies from the same deck, with cell 0 outside the cipher and no extra swaps.
+E2 and W1 have the same first 24 symbols, so they reach cell 25 with the same deck.
+Suppose their letters then choose the same shuffles at cells 25, 26 and 27. Just before
+27 their decks still agree. E2 reads 52, and its shuffle puts 52 out of reach. W1 applies
+that same shuffle to that same deck, so it cannot read 52 at 28. Yet it does.</p>
+
+<p>At least one of the three shuffle choices must differ. If all digits use one shuffle,
+cells 25–27 cannot be all digits in both messages. This argument needs no guess about copied
+text, but it does need a key that prevents doubles; merely observing none is not enough.
+Lymm describes the <a href="https://github.com/Lymm37/eye-messages/wiki/No-Doubles">no-doubles condition</a>.
+<a href="https://github.com/kylegrover/noita-eyes/blob/c39409d/tools/explore/class_cross_double.py">Check the two messages</a>.</p>
+
 <h2>What remains open</h2>
 
-<p>The number of classes: at least two, and two to four is the working range. Whether the
+<p>The number of classes: under R, one is impossible; the copy argument does not distinguish two from three. Whether the
 shuffles are unrelated or small changes to one base. Under W, the
 <a href="isomorphs.html#break">E4/E5 break</a> needs a change that moves at least seven symbols (five if the cell at the break is left
 out).</p>
