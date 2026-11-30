@@ -59,3 +59,17 @@ pre.exhibit svg.arcs { display: block; height: 11px; overflow: visible; }
   .crib-examples li { padding-left: 0; text-indent: 0; }
   .crib-examples button { display: block; width: auto; margin: 0 0 .2rem; }
 }
+/* crib checker: wide two-column workspace */
+main:has(.crib-grid) { max-width: 80rem; }
+main:has(.crib-grid) > h1, main:has(.crib-grid) > p, .crib-prose { max-width: 44rem; }
+.crib-grid { display: grid; grid-template-columns: minmax(0, 1fr) 24rem; gap: 2rem; align-items: start; }
+.crib-side { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow-y: auto; font-size: 14px;
+  padding: 0 .75rem .75rem; border-left: 1px solid #e2ddd0; }
+.crib-side h2 { margin-top: .5rem; }
+.crib-side td { padding: .3rem .4rem; }
+.crib-side td:last-child { width: 45%; }
+.crib-side .dim { font-size: 13px; }
+@media (max-width: 64rem) {
+  .crib-grid { grid-template-columns: minmax(0, 1fr); }
+  .crib-side { position: static; max-height: none; border-left: 0; padding: 0; }
+}

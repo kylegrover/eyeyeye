@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Check a crib: Noita eye messages</title>
 <link rel="icon" href="favicon.ico">
-<link rel="stylesheet" href="style.css?v=ca34a3d7">
+<link rel="stylesheet" href="style.css?v=c04f5daa">
 
 <main>
 <nav><a href="index.html">Research</a><a href="messages.html">Basics &amp; data</a><a href="isomorphs.html">Isomorphs</a><a href="model.html">Model</a><a href="ruled-out.html">Exclusions &amp; searches</a><a href="plaintext.html">Plaintext</a><a href="check.html">Check a crib</a><a href="sources.html">Sources &amp; tools</a></nav>
@@ -16,7 +16,8 @@ first triangle, is left out). Every character counts, including spaces and punct
 case are different letters. Use <code>?</code> for an unknown letter and <code>#</code> for an unknown
 digit. The checks run as you type and need no key.</p>
 
-<div id="crib-app">
+<div id="crib-app" class="crib-grid">
+<div class="crib-main">
 <p class="crib-controls">
   <label><input type="checkbox" id="crib-fill" checked> copy shared openings between messages</label>
   · <button type="button" id="crib-clear">clear</button>
@@ -32,25 +33,28 @@ digit. The checks run as you type and need no key.</p>
 </ul>
 <p class="crib-controls dim">Hover over a symbol to see everywhere it appears, with the letters guessed under it.</p>
 <div id="crib-rows"></div>
+</div>
 
+<aside class="crib-side">
 <h2 id="results">Results</h2>
 <table id="crib-results">
-  <tr><th>Check</th><th>Assumes</th><th>Result</th></tr>
-  <tr><td>Shared openings</td><td>every message starts from the same deck</td><td id="r-shared">-</td></tr>
-  <tr><td>Repeats</td><td>each letter reads its own fixed position, then moves the cards in its own fixed way</td><td id="r-congruence">-</td></tr>
-  <tr><td>Groups</td><td>as above, and the letters in each group below move the cards the same way</td><td id="r-closure">-</td></tr>
+  <tr><td><b>Shared openings</b><br><span class="dim">every message starts from the same deck</span></td><td id="r-shared">-</td></tr>
+  <tr><td><b>Repeats</b><br><span class="dim">each letter reads its own fixed position, then moves the cards in its own fixed way</span></td><td id="r-congruence">-</td></tr>
+  <tr><td><b>Groups</b><br><span class="dim">as above, and the letters in each group below move the cards the same way</span></td><td id="r-closure">-</td></tr>
 </table>
-<p class="crib-controls">Groups, separated by <code>|</code>. A character in no group moves the cards its own way; leave the box
-empty to give every character its own way:<br>
-<input type="text" id="crib-groups" size="60" value="0123456789|ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz| .,;:'&quot;!?-"></p>
+<p class="crib-controls">Groups, separated by <code>|</code>. A character in no group moves the cards its own way;
+leave the box empty to give every character its own way:<br>
+<input type="text" id="crib-groups" value="0123456789|ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz| .,;:'&quot;!?-"></p>
 <p id="crib-summary" class="dim"></p>
 
 <h3 id="groupings">Common groupings</h3>
-<p class="crib-controls">The groups check under some likely choices. Splitting a group never makes a
-guess fail, so "every character on its own" is the loosest: a guess that fails there fails under any
-grouping.</p>
+<p class="crib-controls">Splitting a group never makes a guess fail, so "every character on its own" is
+the loosest: a guess that fails there fails under any grouping.</p>
 <table id="crib-presets"></table>
+</aside>
 </div>
+
+<div class="crib-prose">
 
 <h2 id="reading">Reading the result</h2>
 
@@ -83,6 +87,8 @@ is the same as the repeats check without lifts.</p>
 
 <p>The checks are ports of <a href="sources.html#scripts">our Python tools</a> and are tested to agree
 with them. They run in your browser; nothing is sent anywhere.</p>
+
+</div>
 
 <script src="crib.js?v=cff17bc9"></script>
 <script src="check.js?v=6a70c548"></script>
