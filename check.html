@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check a crib: Noita eye messages</title>
+<link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="style.css?v=ca34a3d7">
+
+<main>
+<nav><a href="index.html">Research</a><a href="messages.html">Basics &amp; data</a><a href="isomorphs.html">Isomorphs</a><a href="model.html">Model</a><a href="ruled-out.html">Exclusions &amp; searches</a><a href="plaintext.html">Plaintext</a><a href="check.html">Check a crib</a><a href="sources.html">Sources &amp; tools</a></nav>
+
+<h1>Check a crib</h1>
+
+<p>Type a guess for the start of any message, one character per eye triangle, from cell 1 (cell 0, the
+first triangle, is left out). Every character counts, including spaces and punctuation; upper and lower
+case are different letters. Use <code>?</code> for an unknown letter and <code>#</code> for an unknown
+digit. The checks run as you type and need no key.</p>
+
+<div id="crib-app">
+<p class="crib-controls">
+  <label><input type="checkbox" id="crib-fill" checked> copy shared openings between messages</label>
+  · <button type="button" id="crib-clear">clear</button>
+  · <a href="#" id="crib-link">link to this guess</a>
+</p>
+<ul class="crib-examples">
+  <li><button type="button" data-example="sampo">Example: fails</button>
+    West 2 as the <i>Kalevala</i>, Rune 39. Its second <i>Sampo</i> would need the same x y x pattern as the
+    first, and the eyes don't show one there.</li>
+  <li><button type="button" data-example="mead">Example: passes, then fails</button>
+    East 4 as a line from Mead's <i>Corpus Hermeticum</i>. It passes the first two checks, which does not
+    make it right, and fails the groups check unless some letters get a shuffle of their own.</li>
+</ul>
+<p class="crib-controls dim">Hover over a symbol to see everywhere it appears, with the letters guessed under it.</p>
+<div id="crib-rows"></div>
+
+<h2 id="results">Results</h2>
+<table id="crib-results">
+  <tr><th>Check</th><th>Assumes</th><th>Result</th></tr>
+  <tr><td>Shared openings</td><td>every message starts from the same deck</td><td id="r-shared">-</td></tr>
+  <tr><td>Repeats</td><td>each letter reads its own fixed position, then moves the cards in its own fixed way</td><td id="r-congruence">-</td></tr>
+  <tr><td>Groups</td><td>as above, and the letters in each group below move the cards the same way</td><td id="r-closure">-</td></tr>
+</table>
+<p class="crib-controls">Groups, separated by <code>|</code>. A character in no group moves the cards its own way; leave the box
+empty to give every character its own way:<br>
+<input type="text" id="crib-groups" size="60" value="0123456789|ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz| .,;:'&quot;!?-"></p>
+<p id="crib-summary" class="dim"></p>
+
+<h3 id="groupings">Common groupings</h3>
+<p class="crib-controls">The groups check under some likely choices. Splitting a group never makes a
+guess fail, so "every character on its own" is the loosest: a guess that fails there fails under any
+grouping.</p>
+<table id="crib-presets"></table>
+</div>
+
+<h2 id="reading">Reading the result</h2>
+
+<p><b>A failure rules the guess out</b> under the stated assumption: no key of that kind can turn that
+text into the eyes. The cell shown is the first point where it breaks, counting every message up to that
+cell. The first two checks hold for every cipher of the kind described on the
+<a href="model.html">model page</a>, with or without lifts. The third depends on the groups you enter;
+a guess that fails only there may still fit with other groups.</p>
+
+<p><b>A pass proves very little.</b> Short guesses nearly always pass. Wrong English guesses pass these
+checks most of the time at 20 characters per message, and the checks only start to bite at about
+30–40 (<a href="plaintext.html#size">how much text a check needs</a>). About half of random
+118-character stretches of game text pass for East 4 alone. To show a text is right, someone has to
+find a key that encrypts it to the eyes.</p>
+
+<h2 id="how">What the checks test</h2>
+
+<p><b>Shared openings.</b> Where two messages show the same symbols from cell 1, their text must be the
+same there; at the cell where they part, their letters must differ.</p>
+
+<p><b>Repeats.</b> Whether two cells show the same symbol depends only on the text between them, not on
+the deck. So if the same stretch of text appears twice, both copies must show the same pattern of
+repeated symbols: an <a href="isomorphs.html">isomorph</a>. For example, if <i>amp</i> shows as
+x y x once (a symbol returns after one other), it shows as x y x everywhere. The check follows every
+consequence of this, including through text the two copies share only in part.</p>
+
+<p><b>Groups.</b> If several letters move the cards the same way, more stretches count as "the same"
+for the repeat rule, so the check is stricter. With no groups (every character in its own group) it
+is the same as the repeats check without lifts.</p>
+
+<p>The checks are ports of <a href="sources.html#scripts">our Python tools</a> and are tested to agree
+with them. They run in your browser; nothing is sent anywhere.</p>
+
+<script src="crib.js?v=cff17bc9"></script>
+<script src="check.js?v=6a70c548"></script>
+</main>
+<script src="eyes-bg.js?v=bd0eac51" data-mode="random"></script>
+<script src="site.js?v=1ce5df36"></script>

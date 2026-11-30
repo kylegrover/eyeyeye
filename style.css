@@ -34,3 +34,28 @@ pre.exhibit svg.arcs { display: block; height: 11px; overflow: visible; }
 .arcs path { fill: none; stroke: #e0b89c; stroke-width: 1.2px; vector-effect: non-scaling-stroke; }
 .arcs path.lit { stroke: #b3400a; stroke-width: 2px; background: none; }
 .formal { background: #faf8f2; border-left: 3px solid #e2ddd0; padding: .5rem .75rem; }
+/* crib checker (check.html) */
+.crib-controls { font-size: 14px; }
+.crib-row { margin: .6rem 0; }
+.crib-row label { display: block; font-weight: bold; font-size: 14px; }
+.crib-row input { width: 100%; box-sizing: border-box; font: 14px ui-monospace, Consolas, monospace; padding: .2rem .3rem; }
+.crib-row input.over { border-color: #b3400a; }
+.crib-row .cells { display: flex; flex-wrap: wrap; gap: 1px; margin-top: .2rem; }
+.crib-row .cell { display: inline-flex; flex-direction: column; align-items: center; width: 1.45rem; font: 11px ui-monospace, Consolas, monospace; }
+.crib-row .cell i { font-style: normal; color: #999; }
+.crib-row .cell b { font-weight: normal; color: #2b2a26; font-size: 13px; }
+.crib-row .cell.empty b { color: #ccc; }
+.crib-row .cell.bad { background: #fde68a; }
+#crib-results td.ok, #crib-presets td.ok { color: #2b2a26; }
+#crib-results td.fail, #crib-presets td.fail { color: #b3400a; }
+#crib-groups { font: 13px ui-monospace, Consolas, monospace; width: 100%; box-sizing: border-box; }
+.crib-row .cell.hl { background: #e2ddd0; }
+.crib-row .cell.hl.bad, .crib-row .cell.bad { background: #fde68a; }
+.crib-controls button { font: inherit; }
+.crib-examples { list-style: none; padding: 0; margin: .8rem 0; font-size: 14px; }
+.crib-examples li { margin: .4rem 0; padding-left: 12.5rem; text-indent: -12.5rem; }
+.crib-examples button { width: 12rem; margin-right: .5rem; text-indent: 0; }
+@media (max-width: 40rem) {
+  .crib-examples li { padding-left: 0; text-indent: 0; }
+  .crib-examples button { display: block; width: auto; margin: 0 0 .2rem; }
+}
