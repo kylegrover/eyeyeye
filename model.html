@@ -72,8 +72,8 @@ changes are permutations. The working variant has no extra movement of the card 
 
 <h2 id="assumptions">What is assumed</h2>
 
-<p>The plaintext is unknown, so every statement that two stretches hold the same text is an
-assumption. An <a href="isomorphs.html">isomorph</a> is a pair of stretches with the same
+<p>With a common starting deck, identical openings imply identical text up to the first
+difference. Later on, the same conclusion needs more evidence. An <a href="isomorphs.html">isomorph</a> is a pair of stretches with the same
 pattern of repeated symbols; its two rows are called copies. Two levels of plaintext
 correspondence are used on these pages:</p>
 <ul>
@@ -83,10 +83,10 @@ correspondence are used on these pages:</p>
     positions whose symbols occur only once there.</li>
 </ul>
 <p>A position is repeat-supported when its symbol occurs more than once in the row. Matching
-repeats in two rows are unlikely unless the text matches there; a symbol that occurs once fits
-any text. W implies R. Both are hypotheses about the <a href="isomorphs.html">listed pairs</a>, and W
-fails for at least one of them: an isomorph can span a short field where the text differs
-(<a href="plaintext.html#sheet">example</a>). The model also assumes one starting deck for all
+repeats give a reason to suspect shared text. A symbol seen only once contributes no repeat
+to check. W implies R. Applying W to every <a href="isomorphs.html">listed pair</a> conflicts
+with one reading of the <a href="plaintext.html#sheet">E1/W1 differences</a>.
+The model also assumes one starting deck for all
 messages, fixed read positions, and the same letter-to-shuffle rule throughout. Here the bodies
 start from a common deck and cell 0 is left outside the cipher. The shared openings alone do
 not settle what cell 0 does: two decks can show the same cards at the first positions read.</p>
@@ -112,15 +112,20 @@ Q<sup>d</sup>, independent of the start of the passage. The
 
 <h2 id="resync">Agreeing again after a difference</h2>
 
-<pre class="exhibit"><span class="dim">   23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48</span>
-<span class="dim">E1</span> <span data-i="0">49</span> <span data-i="1"> 1</span> <span data-i="2"><mark>80</mark></span> <span data-i="3"><mark>82</mark></span> <span data-i="4"><mark>40</mark></span> <span data-i="5"><mark>63</mark></span> <span data-i="6">81</span> <span data-i="7">21</span> <span data-i="8">19</span> <span data-i="9"> 0</span> <span data-i="10"><mark>40</mark></span> <span data-i="11"><mark>51</mark></span> <span data-i="12"><mark>65</mark></span> <span data-i="13"><mark>26</mark></span> <span data-i="14">14</span> <span data-i="15">21</span> <span data-i="16">70</span> <span data-i="17">47</span> <span data-i="18">44</span> <span data-i="19">48</span> <span data-i="20">42</span> <span data-i="21">19</span> <span data-i="22">48</span> <span data-i="23">13</span> <span data-i="24">47</span> <span data-i="25">19</span>
-<span class="dim">W1</span> <span data-i="0">49</span> <span data-i="1"> 1</span> <span data-i="2"><mark>29</mark></span> <span data-i="3"><mark>11</mark></span> <span data-i="4"><mark>30</mark></span> <span data-i="5"><mark>52</mark></span> <span data-i="6">81</span> <span data-i="7">21</span> <span data-i="8">19</span> <span data-i="9"> 0</span> <span data-i="10"><mark>25</mark></span> <span data-i="11"><mark>26</mark></span> <span data-i="12"><mark>54</mark></span> <span data-i="13"><mark>20</mark></span> <span data-i="14">14</span> <span data-i="15">21</span> <span data-i="16">70</span> <span data-i="17">47</span> <span data-i="18">44</span> <span data-i="19">48</span> <span data-i="20">42</span> <span data-i="21">19</span> <span data-i="22">48</span> <span data-i="23">13</span> <span data-i="24">47</span> <span data-i="25">19</span></pre>
+<pre class="exhibit"><span class="dim">   23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49</span>
+<span class="dim">E1</span> <span data-i="0">49</span> <span data-i="1"> 1</span> <span data-i="2"><mark>80</mark></span> <span data-i="3"><mark>82</mark></span> <span data-i="4"><mark>40</mark></span> <span data-i="5"><mark>63</mark></span> <span data-i="6">81</span> <span data-i="7">21</span> <span data-i="8">19</span> <span data-i="9"> 0</span> <span data-i="10"><mark>40</mark></span> <span data-i="11"><mark>51</mark></span> <span data-i="12"><mark>65</mark></span> <span data-i="13"><mark>26</mark></span> <span data-i="14">14</span> <span data-i="15">21</span> <span data-i="16">70</span> <span data-i="17">47</span> <span data-i="18">44</span> <span data-i="19">48</span> <span data-i="20">42</span> <span data-i="21">19</span> <span data-i="22">48</span> <span data-i="23">13</span> <span data-i="24">47</span> <span data-i="25">19</span> <span data-i="26">49</span>
+<span class="dim">W1</span> <span data-i="0">49</span> <span data-i="1"> 1</span> <span data-i="2"><mark>29</mark></span> <span data-i="3"><mark>11</mark></span> <span data-i="4"><mark>30</mark></span> <span data-i="5"><mark>52</mark></span> <span data-i="6">81</span> <span data-i="7">21</span> <span data-i="8">19</span> <span data-i="9"> 0</span> <span data-i="10"><mark>25</mark></span> <span data-i="11"><mark>26</mark></span> <span data-i="12"><mark>54</mark></span> <span data-i="13"><mark>20</mark></span> <span data-i="14">14</span> <span data-i="15">21</span> <span data-i="16">70</span> <span data-i="17">47</span> <span data-i="18">44</span> <span data-i="19">48</span> <span data-i="20">42</span> <span data-i="21">19</span> <span data-i="22">48</span> <span data-i="23">13</span> <span data-i="24">47</span> <span data-i="25">19</span> <span data-i="26">49</span></pre>
 
 <p>Yellow marks the cells where the two messages differ.
 E1 and W1 differ at cells 25–28, match at 29–32, differ at 33–36, then match again. In this
 model, replacing a letter with another of the same class changes its output but leaves the next
-deck unchanged. Equal output does not prove equal decks: two decks can agree at the positions
-read next, and two different shuffles can cancel.</p>
+deck unchanged.</p>
+
+<p>How much of the deck do the 13 matches at 37–49 actually test? Suppose the letters match
+too. Then the shuffles are identical, so each matching card can be traced back to the same
+position in both decks at 37. The rows show 10 distinct cards: 47, 48 and 19 each appear
+twice. That accounts for 10 positions out of 83. For some types of shuffle,
+<a href="ruled-out.html#cell-28">even two positions settle the rest</a>.</p>
 
 <h2 id="doubles">A double is a property of a letter pair</h2>
 
@@ -166,6 +171,9 @@ cells 25–27 cannot be all digits in both messages. This argument needs no gues
 text, but it does need a key that prevents doubles; merely observing none is not enough.
 Lymm describes the <a href="https://github.com/Lymm37/eye-messages/wiki/No-Doubles">no-doubles condition</a>.
 <a href="https://github.com/kylegrover/noita-eyes/blob/c39409d/tools/explore/class_cross_double.py">Check the two messages</a>.</p>
+
+<p>The same rule works backwards <a href="plaintext.html#w1-gap">inside W1</a>. There it limits
+how far a repeated phrase can extend into the four cells between its two copies.</p>
 
 <h2>What remains open</h2>
 
